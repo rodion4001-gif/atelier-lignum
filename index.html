@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#110B07">
+<meta name="description" content="ATELIER LIGNUM — диагностика, ремонт и реставрация классических и акустических гитар.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>ATELIER LIGNUM — Вторая жизнь звука</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="loader" class="loader" role="status" aria-label="Загрузка модели">
+  <span class="wordmark">ATELIER LIGNUM</span><span class="loader-string"><i></i></span><output id="load-progress">0%</output>
+</div>
+<header class="header">
+  <a class="brand" href="#home" aria-label="ATELIER LIGNUM, главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="wordmark">ATELIER LIGNUM<small>LUTHIER STUDIO</small></span></a>
+  <nav aria-label="Навигация"><a href="#process">Реставрация</a><a href="#works">Портфолио</a><a href="#estimate">Стоимость</a><a class="instrument-link" href="/electric.html">Электро</a></nav>
+  <button class="button header-cta" data-book>Записаться <span aria-hidden="true">↗</span></button>
+  <div class="page-progress" role="progressbar" aria-label="Ход реставрации" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+</header>
+<div class="stage" aria-hidden="true"><div class="halo"></div><span class="axis"></span><canvas id="webgl-canvas"></canvas><img id="model-fallback" alt=""></div>
+<main id="home">
+  <section class="hero chapter" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Мастерская акустических инструментов</p>
+      <h1 id="hero-title">Возвращаем<br>голос <em>благородному<br>дереву.</em></h1>
+      <p class="intro">Реставрация и ремонт классических и акустических гитар. Бережно сохраняем характер инструмента и возвращаем ему чистый звук.</p>
+      <button class="button primary" data-book>Записаться на диагностику <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="instrument-caption"><span>АКУСТИЧЕСКАЯ ГИТАРА</span><small>Бридж отслоился</small></div>
+    <div class="hero-bottom"><a href="#process" class="scroll-link"><span aria-hidden="true">↓</span> Прокрутите вниз, чтобы начать реставрацию</a><div class="status"><i></i> ХОД РЕСТАВРАЦИИ <output id="restore-progress">0%</output></div></div>
+  </section>
+  <section class="chapter process right" id="process" aria-labelledby="bridge-title">
+    <div class="glass story"><p class="eyebrow"><span></span> 01 / Отрыв бриджа</p><h2 id="bridge-title">Переклейка<br><em>бриджа</em></h2><p>Очищаем место склейки и подгоняем основание. Наносим клей, прижимаем бридж в исходном положении и убираем излишки по краям.</p></div>
+  </section>
+  <section class="chapter process left" id="neck" aria-labelledby="neck-title">
+    <div class="glass story"><p class="eyebrow"><span></span> 02 / Геометрия грифа</p><h2 id="neck-title">Выставление<br><em>угла грифа</em></h2><p>Подгоняем соединение грифа и проверяем угол посадки. Наносим клей на стык и под конец накладки, затем сажаем гриф на место.</p></div>
+  </section>
+  <section class="chapter process right" id="finish" aria-labelledby="finish-title">
+    <div class="glass story"><p class="eyebrow"><span></span> 03 / Финальная доводка</p><h2 id="finish-title">Полировка<br><em>ладов</em></h2><p>Защищаем накладку грифа, убираем окисление и мелкие риски с ладов. Полируем их рабочую поверхность, чтобы струны плавно скользили при подтяжках.</p></div>
+  </section>
+  <section class="chapter works" id="works" aria-labelledby="works-title">
+    <div class="works-content"><p class="eyebrow"><span></span> Портфолио</p><h2 id="works-title">Избранные <em>реставрации</em></h2><p class="section-note">Иллюстративные примеры работ. Перемещайте ползунок, чтобы сравнить состояние древесины.</p><div id="cases" class="case-grid"></div></div>
+  </section>
+  <section class="chapter estimate" id="estimate" aria-labelledby="estimate-title">
+    <div class="estimate-heading"><p class="eyebrow"><span></span> Диагностика и запись</p><h2 id="estimate-title">Начнём <em>с осмотра</em></h2><p>Выберите работы для предварительной оценки. Точную стоимость и сроки мастер определит после бесплатного осмотра.</p></div>
+    <div class="estimate-grid">
+      <div class="glass calculator"><h3>Оценка реставрации</h3><fieldset id="options"><legend class="sr-only">Виды работ</legend></fieldset><div class="totals" aria-live="polite"><div><small>Ориентировочная цена</small><output id="price">0 ₽</output></div><div><small>Рабочие дни</small><output id="days">—</output></div></div></div>
+      <div class="glass booking"><h3>Бесплатный осмотр</h3><form id="booking-form"><label>Имя<input name="name" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться" required></label><label>Телефон или Telegram<input name="contact" autocomplete="off" maxlength="100" placeholder="+7 … или @username" required></label><label>Инструмент<input name="instrument" maxlength="160" placeholder="Модель и что требует ремонта" required></label><p class="form-note">Контакт нужен, чтобы согласовать дату осмотра.</p><button class="button primary" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button><p class="form-error" role="alert"></p></form></div>
+    </div>
+  </section>
+</main>
+<footer><a class="wordmark" href="#home">ATELIER LIGNUM</a><span>Реставрация классических и акустических гитар</span><a href="#home">Наверх ↑</a></footer>
+<dialog id="confirmation"><form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button><span class="confirmation-mark" aria-hidden="true">✓</span><h2>Заявка сохранена</h2><p>Данные для записи на осмотр сохранены.</p><button class="button primary" value="close">Готово</button></form></dialog>
+<div class="cursor" aria-hidden="true"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

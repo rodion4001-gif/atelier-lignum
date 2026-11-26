@@ -1,0 +1,81 @@
+@layer base {
+  :root:has(body[data-instrument="electric"]) { scrollbar-color:#86506b #111015 }
+  body[data-instrument="electric"] {
+    --bg-primary:#111015;
+    --bg-secondary:#19161f;
+    --bg-glass:rgba(23,19,28,.84);
+    --text-primary:#f9f1f5;
+    --text-secondary:#c6b8c7;
+    --accent-gold:#ff91b1;
+    --border-subtle:rgba(248,155,184,.25);
+    --font-serif:"Roboto Condensed","Arial Narrow",sans-serif;
+    --font-sans:"Manrope",system-ui,sans-serif;
+  }
+  body[data-instrument="electric"] :is(h1,h2,h3) { font-weight:700 }
+  body[data-instrument="electric"] em { color:#ff91b1; font-weight:700 }
+}
+
+@layer layout {
+  .header nav .instrument-link { color:var(--accent-gold); font-weight:700; white-space:nowrap }
+  [data-instrument="electric"] .header { background:rgba(15,13,18,.90) }
+  [data-instrument="electric"] .header nav { color:#d6c7d5 }
+  [data-instrument="electric"] .stage {
+    background:radial-gradient(ellipse at 73% 54%,#442335 0%,#281d2e 31%,#16141e 56%,#111015 84%);
+  }
+  [data-instrument="electric"] .halo {
+    width:min(39vw,66vh);
+    left:72%;
+    aspect-ratio: .88;
+    border-radius:48% 50% 46% 48%;
+    transform:translate(-50%,-50%) rotate(-19deg);
+    border-color:rgba(255,155,189,.19);
+    box-shadow:0 0 0 19px rgba(255,137,178,.032),0 0 85px rgba(223,80,143,.14),inset 0 0 70px rgba(215,98,172,.075);
+  }
+  [data-instrument="electric"] .axis { left:72%; border-color:rgba(242,137,192,.17); transform:rotate(-19deg) }
+  [data-instrument="electric"] .hero h1 {
+    font-size:clamp(3.65rem,7.1vw,7.65rem);
+    line-height:.90;
+    letter-spacing:-.035em;
+  }
+  [data-instrument="electric"] .works {
+    background:linear-gradient(90deg,rgba(17,16,21,.20),rgba(17,16,21,.93) 43%,var(--bg-primary) 95%);
+  }
+  [data-instrument="electric"] .estimate { background:radial-gradient(ellipse at 80% 25%,#322437,var(--bg-secondary) 51%,var(--bg-primary)) }
+}
+
+@layer components {
+  [data-instrument="electric"] .brand-mark { border-color:#ca769c }
+  [data-instrument="electric"] .brand-mark i,
+  [data-instrument="electric"] .status i { background:var(--accent-gold) }
+  [data-instrument="electric"] .wordmark { letter-spacing:.14em }
+  [data-instrument="electric"] .eyebrow { color:#f3a6c3; font-size:.81rem }
+  [data-instrument="electric"] .button { background:#241a28; border-color:#965570; color:#ffdeec; font-weight:700 }
+  [data-instrument="electric"] .primary { background:#ff91b1; border-color:#ff91b1; color:#24121d }
+  [data-instrument="electric"] .button:hover { background:#ffc0d5; border-color:#ffc0d5; color:#211220 }
+  [data-instrument="electric"] .instrument-caption { color:#f4bad1; border-color:#a66583 }
+  [data-instrument="electric"] .status i { box-shadow:0 0 11px #ff91b1 }
+  [data-instrument="electric"] :is(.scroll-link,.status,.status output,.totals output,.case time) { color:#e5bbd0 }
+  [data-instrument="electric"] .case { background:#1d1722 }
+  [data-instrument="electric"] .comparison { background:#261927 }
+  [data-instrument="electric"] .comparison .divider { background:#fac8dd }
+  [data-instrument="electric"] .comparison .divider::before { background:#ffb6ce; color:#26131d }
+  [data-instrument="electric"] .comparison small { background:#1c1420e8; color:#fce5ee }
+  [data-instrument="electric"] #booking-form input { background:#141018 }
+  [data-instrument="electric"] #booking-form input::placeholder { color:#ad9daf }
+  [data-instrument="electric"] dialog { background:#201824 }
+  [data-instrument="electric"] .loader-string { background:#4c2b43 }
+  [data-instrument="electric"] .loader-string i { background:#ffc2d9; box-shadow:0 0 10px #eb87b0 }
+  [data-instrument="electric"] .cursor { border-color:#ff91b1 }
+}
+
+@layer responsive {
+  @media(max-width:680px) {
+    .header nav { gap:6px; font-size:.70rem }
+    [data-instrument="electric"] .stage { background:radial-gradient(ellipse at 50% 28%,#47283d,#251d2e 42%,#111015 77%) }
+    [data-instrument="electric"] :is(.halo,.axis) { left:50% }
+    [data-instrument="electric"] .halo { width:min(68vw,38vh); top:29% }
+    [data-instrument="electric"] .hero h1 { font-size:clamp(3rem,10.5vw,4.65rem) }
+    [data-instrument="electric"] .hero .eyebrow { font-size:.72rem }
+    [data-instrument="electric"] .works { background:rgba(17,16,21,.91) }
+  }
+}

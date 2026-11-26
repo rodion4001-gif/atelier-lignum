@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111015">
+<meta name="description" content="Ремонт электрогитар в ATELIER LIGNUM. Настройка бриджа, диагностика электроники и полировка ладов.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Электрогитары — ATELIER LIGNUM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+<body data-instrument="electric">
+<div id="loader" class="loader" role="status" aria-label="Загрузка модели">
+  <span class="wordmark">ATELIER LIGNUM</span><span class="loader-string"><i></i></span><output id="load-progress">0%</output>
+</div>
+<header class="header">
+  <a class="brand" href="#home" aria-label="ATELIER LIGNUM, электрогитары"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="wordmark">ATELIER LIGNUM<small>LUTHIER STUDIO</small></span></a>
+  <nav aria-label="Навигация"><a href="#process">Реставрация</a><a href="#works">Портфолио</a><a href="#estimate">Стоимость</a><a class="instrument-link" href="/index.html">Акустика</a></nav>
+  <button class="button header-cta" data-book>Записаться</button>
+  <div class="page-progress" role="progressbar" aria-label="Ход реставрации" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+</header>
+<div class="stage" aria-hidden="true"><div class="halo"></div><span class="axis"></span><canvas id="webgl-canvas"></canvas><img id="model-fallback" alt=""></div>
+<main id="home">
+  <section class="hero chapter" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Мастерская электрогитар</p>
+      <h1 id="hero-title">Вернём гитаре<br><em>характер.</em></h1>
+      <p class="intro">Ремонт электрогитар. От бриджа и звукоснимателей до ладов. Настраиваем инструмент под вашу игру.</p>
+      <button class="button primary" data-book>Записаться на диагностику</button>
+    </div>
+    <div class="instrument-caption"><span>ЭЛЕКТРОГИТАРА</span><small>До ремонта</small></div>
+    <div class="hero-bottom"><a href="#process" class="scroll-link">Прокрутите вниз, чтобы начать ремонт</a><div class="status"><i></i> ХОД РЕМОНТА <output id="restore-progress">0%</output></div></div>
+  </section>
+  <section class="chapter process right" id="process" aria-labelledby="bridge-title">
+    <div class="glass story"><p class="eyebrow"><span></span> Бридж</p><h2 id="bridge-title">Возвращаем<br><em>бридж на место</em></h2><p>Сажаем бридж на опоры и по очереди заворачиваем крепёж. После установки выставляем высоту струн и проверяем мензуру по каждой струне.</p></div>
+  </section>
+  <section class="chapter process left" id="electronics" aria-labelledby="pickup-title">
+    <div class="glass story"><p class="eyebrow"><span></span> Электроника</p><h2 id="pickup-title">Проверяем<br><em>звукосниматели</em></h2><p>Диагностируем проводку, переключатель и регуляторы. После сборки регулируем высоту звукоснимателей и проверяем баланс громкости между ними.</p></div>
+  </section>
+  <section class="chapter process right" id="finish" aria-labelledby="finish-title">
+    <div class="glass story"><p class="eyebrow"><span></span> Финальная доводка</p><h2 id="finish-title">Полируем<br><em>лады</em></h2><p>Защищаем накладку и убираем с ладов окисление и мелкие риски. Проверяем, как струны скользят при подтяжках и звучат по всему грифу.</p></div>
+  </section>
+  <section class="chapter works" id="works" aria-labelledby="works-title">
+    <div class="works-content"><p class="eyebrow"><span></span> Портфолио</p><h2 id="works-title">До и <em>после</em></h2><p class="section-note">На 3D-модели показаны этапы ремонта. Перемещайте ползунок, чтобы сравнить состояния деталей.</p><div id="cases" class="case-grid"></div></div>
+  </section>
+  <section class="chapter estimate" id="estimate" aria-labelledby="estimate-title">
+    <div class="estimate-heading"><p class="eyebrow"><span></span> Диагностика и запись</p><h2 id="estimate-title">Начнём <em>с осмотра</em></h2><p>Выберите работы для предварительной оценки. В калькуляторе указаны примерные диапазоны. Итоговую цену и сроки мастер подтвердит после осмотра.</p></div>
+    <div class="estimate-grid">
+      <div class="glass calculator"><h3>Оценка ремонта</h3><fieldset id="options"><legend class="sr-only">Виды работ</legend></fieldset><div class="totals" aria-live="polite"><div><small>Ориентировочная цена</small><output id="price">0 ₽</output></div><div><small>Рабочие дни</small><output id="days">—</output></div></div></div>
+      <div class="glass booking"><h3>Бесплатный осмотр</h3><form id="booking-form"><label>Имя<input name="name" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться" required></label><label>Телефон или Telegram<input name="contact" autocomplete="off" maxlength="100" placeholder="+7 … или @username" required></label><label>Электрогитара<input name="instrument" autocomplete="off" maxlength="160" placeholder="Модель и что нужно проверить" required></label><p class="form-note">Контакт нужен, чтобы согласовать время осмотра.</p><button class="button primary" type="submit">Отправить заявку</button><p class="form-error" role="alert"></p></form></div>
+    </div>
+  </section>
+</main>
+<footer><a class="wordmark" href="#home">ATELIER LIGNUM</a><a href="/index.html">Ремонт акустических гитар</a><a href="#home">Наверх</a></footer>
+<dialog id="confirmation"><form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button><span class="confirmation-mark" aria-hidden="true">✓</span><h2>Заявка сохранена</h2><p>Данные для записи на осмотр сохранены.</p><button class="button primary" value="close">Готово</button></form></dialog>
+<div class="cursor" aria-hidden="true"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
