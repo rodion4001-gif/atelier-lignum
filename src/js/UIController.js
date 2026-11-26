@@ -95,11 +95,24 @@ export class UIController {
 
   bindBooking(scrollTo) {
     const form = document.querySelector('#booking-form');
+    const buttons = document.querySelectorAll('[data-book]');
+    const booking = form.closest('.booking');
+    if (import.meta.env.MODE === 'pages') {
+      booking.hidden = true;
+      const calculator = document.querySelector('.calculator');
+      for (const button of buttons) {
+        button.firstChild.textContent = 'Оценить ремонт ';
+        button.addEventListener('click', () => scrollTo(calculator));
+      }
+      const estimate = document.querySelector('.estimate-heading');
+      estimate.lastElementChild.textContent = 'Выберите работы для предварительной оценки. В этой версии онлайн-запись недоступна.';
+      return;
+    }
     const dialog = document.querySelector('#confirmation');
     const submit = form.querySelector('[type=submit]');
     const error = form.querySelector('.form-error');
-    document.querySelectorAll('[data-book]').forEach((button) => {
-      button.addEventListener('click', () => scrollTo(form.closest('.booking')));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => scrollTo(booking));
     });
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
